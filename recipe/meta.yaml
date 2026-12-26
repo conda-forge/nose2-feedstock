@@ -1,13 +1,13 @@
 {% set name = "nose2" %}
-{% set version = "0.10.0" %}
-{% set sha256 = "886ba617a96de0130c54b24479bd5c2d74d5c940d40f3809c3a275511a0c4a60" %}
+{% set version = "0.16.0" %}
+{% set sha256 = "19db5ad20e264501a8ee64e3e157a3766a5e744170e54ceecb4e5ca09b08655a" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
   sha256: {{ sha256 }}
 
 build:
@@ -16,16 +16,14 @@ build:
   script: {{ PYTHON }} -m pip install . --no-deps -vv
   entry_points:
     - nose2 = nose2:discover
-    - nose2-3.6 = nose2:discover
 
 requirements:
   host:
-    - python
+    - python {{ python_min }}
     - pip
     - setuptools
   run:
-    - python
-    - six >=1.7
+    - python >={{ python_min }}
     - coverage >=4.4.1
 
 test:
@@ -37,16 +35,19 @@ test:
     - nose2.tests.functional
     - nose2.tests.unit
     - nose2.tools
+  requires:
+    - pip
+    - python {{ python_min }}
   commands:
     - nose2 --help
-    - nose2-3.6 --help
+    - pip check
 
 about:
   home: https://github.com/nose-devs/nose2
   summary: nose2 is the next generation of nicer testing for Python
-  license: BSD
+  license: BSD-2-Clause
   license_family: BSD
-  license_file: license.txt
+  license_file: LICENSE
 
 extra:
   recipe-maintainers:
